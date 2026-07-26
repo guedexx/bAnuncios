@@ -1,0 +1,76 @@
+options:
+ mensagem: sim
+# Coloque não ou qualquer outra coisa para desativar a mensagem de entrada
+ cortitulo: 6
+# ID/número da cor do título do anúncio 
+ corsubtitulo: f
+# ID/número da cor do subtítulo do anúncio
+ permissaomsg: &fComando desconhecido.
+# Mensagem enviada ao player por falta da permissão 
+
+# Còdigo (não mecha) #
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ 
+on join:
+ if "{@mensagem}" is "sim":
+  send ""
+  send " &a&lOBRIGADO POR ESCOLHER O BANÚNCIOS!"
+  send ""
+  send "&fObrigado mesmo por confiar em nós!"
+  send ""
+  send "&eRedes sociais:"
+  send " &fInstagram: &e@brunoguedesoficial"
+  send " &fTwitter: &e@eubrunoguedes"
+  send " &fSite: &ebruno-guedes7.webnode.com"
+  send ""
+  send "&6Comando básico do skript: &f/anuncio"
+  send "&6Permissão: &fanuncio.usar"
+  send ""
+
+command /anuncio [<text>]:
+ trigger:
+  if player has permission "anuncio.usar":
+   if arg-1 is set:
+    send all players title "&{@cortitulo}&lANÚNCIO" with subtitle "&{@corsubtitulo}%arg-1%" for 5 seconds
+   if arg-1 is not set:
+    send "&cUse /anuncio <texto>"
+  if player doesn't have permission "anuncio.usar":
+   send "{@permissaomsg}"
